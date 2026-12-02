@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primer 5</title>
+    <style>
+       #telo{
+        background-color: bisque;
+       }
+       .forma{
+         background-color: rgb(228, 187, 136);
+         border: 15px solid brown;
+         width: 300px;
+         border-radius:20px;
+         padding: 50px;
+         position: absolute;
+         left: 35%;
+         top: 10%;
+       }
+       input {
+        width: 220px;
+        background-color: aqua;
+        border: 2px solid rgb(115, 115, 210);
+        border-radius: 10px;
+       }
+    </style>
+</head>
+<body id="telo">
+   <div class="forma">
+     <input type="button" value="Unos duzine niza" onclick="unos_duzine()">
+     <br> <br>
+     <input type="button" value="Unos elemenata niza" onclick="unos_elemenata()">
+     <br> <br>
+     <input type="button" value="Ispis elemenata niza" onclick="ispis()">
+     <br> <br>
+     <p>Uneti elementi : <span id="elementi"></span></p>
+   </div>
+   <script>
+     var brojevi = new Array();
+     var duzina_niza;
+     function unos_duzine()
+     {
+        duzina_niza=Number(prompt("Unesite koliko elem. zelite da ima Vas niz"));
+     }
+     function unos_elemenata()
+     {
+        for(var i=0;i<duzina_niza;i++)
+     {
+         brojevi[i]=Number(prompt("Unesite "+(i+1)+" element niza"));
+     }
+     }
+     function ispis()
+     {
+        document.getElementById('elementi').innerHTML=brojevi;
+     }
+   </script>
+</body>
+</html>

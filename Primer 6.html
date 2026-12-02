@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primer 6</title>
+     <style>
+       #telo{
+        background-color: bisque;
+       }
+       .forma{
+         background-color: rgb(228, 187, 136);
+         border: 15px solid brown;
+         width: 500px;
+         border-radius:20px;
+         padding: 50px;
+         position: absolute;
+         left: 35%;
+         top: 10%;
+       }
+       input {
+        width: 220px;
+        background-color: aqua;
+        border: 2px solid rgb(115, 115, 210);
+        border-radius: 10px;
+       }
+    </style>
+</head>
+<body>
+    <div class="forma">
+       <label for="">Duzina niza :</label>
+       <input type="text" id="duzina_niza">
+       <br> <br> <br>
+       <input type="button" id="duzina" value="Unos elemenata niza" onclick="unos_elemenata()">
+       <br> <br>
+       <input type="button" class="dugme" value="Ispis unetih elemeenata" onclick="ispis()">
+       <input type="text" class="tekst_box" id="Ispis">
+       <br> <br>
+       <input type="button" class="dugme" value="Zbir unetih elemeenata" onclick="zbir()">
+       <input type="text" class="tekst_box" id="Zbir">
+       <br> <br>
+       <input type="button" class="dugme" value="Proizvod unetih elemeenata" onclick="proizvod1()">
+       <input type="text" class="tekst_box" id="Proizvod">
+       <br> <br>
+       <input type="button" class="dugme" value="Sr_vrednost unetih elemeenata" onclick="sr_vr()">
+       <input type="text" class="tekst_box" id="Sr_vr">
+       <br> <br>
+       <input type="button" class="dugme" value="Najveci od unetih elemeenata" onclick="najveci()">
+       <input type="text" class="tekst_box" id="Najveci">
+       <br> <br>
+       <input type="button" class="dugme" value="Najmanji od unetih elemeenata" onclick="najmanji()">
+       <input type="text" class="tekst_box" id="Najmanji">
+       <br> <br>
+       <input type="button" class="dugme" value="Sortiranje-rastuci" onclick="sort_rastuce()">
+       <input type="text" class="tekst_box" id="Sort_rastuce">
+       <br> <br>
+       <input type="button" class="dugme" value="Sortiranje-opadajuci" onclick="sort_opadajuce()">
+       <input type="text" class="tekst_box" id="Sort_opadajuce">
+       <br> <br>
+     </div>
+     <script>
+       var duzinaNiza;
+       var MojNiz=new Array();
+       var suma=0;
+       var proizvod=1;
+       function unos_elemenata()
+          {
+            duzinaNiza=Number(document.getElementById('duzina_niza').value);
+            for(var i=0;i<duzinaNiza; i++)
+              {
+                MojNiz[i]=Number(prompt("Unesite "+(i+1)+" element niza"));
+              }
+          }
+      function ispis()
+          {
+            document.getElementById('Ispis').value= MojNiz;
+          }
+      function zbir()
+          {
+            for(var i=0;i<duzinaNiza;i++)
+              {
+                suma= suma+MojNiz[i];
+              }
+              document.getElementById('Zbir').value=suma;
+          }
+      function proizvod1()
+          {
+            for(var i=0;i<duzinaNiza;i++)
+              {
+                proizvod=proizvod*MojNiz[i];
+              }
+              document.getElementById('Proizvod').value=proizvod;
+          }
+        function sr_vr()
+            {
+               document.getElementById('Sr_vr').value=suma/duzinaNiza;
+            }
+        function najveci()
+            {
+              var maks= MojNiz[0];
+              for(var i=1; i<duzinaNiza;i++)
+                {
+                  if(MojNiz[i]>maks)
+                    {
+                      maks=MojNiz[i];
+                    }
+                }
+                document.getElementById('Najveci').value=maks;
+            }
+    function najmanji()
+          {
+            var min=MojNiz[0];
+            for(var i=0;i<duzinaNiza;i++)
+          {
+            if(MojNiz[i]<min)
+            {
+              min= MojNiz[i];
+            }
+          }
+          document.getElementById('Najmanji').value=min;
+          }
+     function sort_rastuce()
+        {
+          document.getElementById('Sort_rastuce').value= MojNiz.sort();
+        }
+      function sort_opadajuce()
+          {
+            document.getElementById('Sort_opadajuce').value=MojNiz.reverse();
+          }
+     </script>
+</body>
+</html>
